@@ -1,0 +1,15 @@
+---
+services:
+  core-keeper:
+    platform: linux/amd64
+    image: indifferentbroccoli/core-keeper-server-docker
+    restart: unless-stopped
+    container_name: core-keeper
+    stop_grace_period: 30s
+    ports:
+      - 27015:27015/udp
+      - 27016:27016/udp
+    env_file:
+      - .env
+    volumes:
+      - ./core-keeper:/home/steam/core-keeper
